@@ -1,0 +1,7 @@
+{
+  "name": "智能图书管理系统",
+  "description": "基于 DeepSeek Vision AI 的智能图书录入系统，支持通过照片自动识别书名、作者及出版社信息。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
