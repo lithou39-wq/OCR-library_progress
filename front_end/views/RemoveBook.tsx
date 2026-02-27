@@ -26,6 +26,7 @@ const RemoveBook: React.FC = () => {
 
     if (book != null) {
       // 成功找到书籍，携带数据跳转到操作页
+      
       navigate('/start-remove', { state: { book } });
     } else {
       alert("抱歉，数据库中未检索到该书籍，请核实名称与作者。");

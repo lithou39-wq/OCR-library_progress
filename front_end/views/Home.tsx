@@ -10,22 +10,23 @@ const Home: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col items-center animate-fade-in relative pb-16">
       
-      {/* 顶部标题与用户按钮并排区域 */}
+      {/* 顶部标题与历史按钮并排区域 */}
       <div className="flex items-center justify-center space-x-8 mb-10 mt-6 w-full max-w-4xl px-4">
-        {/* 圆形用户按钮 - 停放在标题左方 */}
-        <button 
-          onClick={() => navigate('/profile')}
-          className="flex-shrink-0 w-20 h-20 bg-emerald-600 text-white rounded-full shadow-lg shadow-emerald-900/20 flex flex-col items-center justify-center transition-all duration-500 transform hover:scale-110 hover:rotate-12 hover:bg-emerald-700 group active:scale-95 border-4 border-white relative"
-        >
-          <i className="fas fa-user-circle text-2xl mb-1 group-hover:animate-bounce"></i>
-          <span className="text-[10px] font-black uppercase tracking-widest">用户</span>
-          <div className="absolute -bottom-1 w-2 h-2 bg-emerald-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        </button>
-
-        <div className="text-left space-y-1">
-          <h2 className="text-4xl md:text-5xl font-black text-emerald-900 leading-tight">欢迎使用管理后台</h2>
-          <p className="text-emerald-700/70 text-lg font-medium">高效、智能、视觉化的图书仓储解决方案</p>
-        </div>
+  {/* 圆形历史按钮 - 停放在标题左方 */}
+  <button 
+     onClick={() => navigate('/history')}
+      /* 已移除 hover:-rotate-12 */
+      className="flex-shrink-0 w-20 h-20 bg-emerald-600 text-white rounded-full shadow-lg shadow-emerald-900/20 flex flex-col items-center justify-center transition-all duration-500 transform hover:scale-110 hover:bg-emerald-700 group active:scale-95 border-4 border-white relative overflow-hidden"
+      >
+      <i className="fas fa-history text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+      <span className="text-[10px] font-black uppercase tracking-widest">历史</span>
+      {/* 内部扫描光效 */}
+         <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent -translate-y-full group-hover:translate-y-full transition-transform duration-1000 ease-in-out"></div>
+          </button>
+           <div className="text-left space-y-1">
+            <h2 className="text-4xl md:text-5xl font-black text-emerald-900 leading-tight">欢迎使用管理后台</h2>
+            <p className="text-emerald-700/70 text-lg font-medium">高效、智能、视觉化的图书仓储解决方案</p>
+         </div>
       </div>
 
       {/* 功能卡片区 */}

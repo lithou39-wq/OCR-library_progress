@@ -7,10 +7,7 @@ import cangsss.library_p.pojo.dto.BookDto;
 import cangsss.library_p.service.IBookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -23,9 +20,11 @@ public class BookController {
 
     //添加
     @PostMapping("/add")
-    public ResponseEntity<?> add(@RequestBody BookDto bookDto) {
+    public ResponseEntity<?> add(@RequestBody BookDto bookDto, @RequestHeader("Authorization") String authHeader) {
+        bookDto.setUsername(authHeader);
+        bookDto.setStatus(true);
         // 逻辑处理
-        boolean savedBook = bookService.add(bookDto);
+        boolean savedBook = (bookService.add(bookDto) && bookService.tosave(bookDto));
 
         // 返回更丰富的信息
         return ResponseEntity.ok(new ResponseMessage(200, savedBook,"图书添加成功"));
@@ -61,22 +60,28 @@ public class BookController {
     }
     // 更新书籍数量
     @PostMapping("/updateQuantity")
-    public Result<Books> changeBookQuantity(@RequestBody Map<String, Object> params) {
+    public Result<Books> changeBookQuantity(@RequestBody BookDto bookDto, @RequestHeader("Authorization") String authHeader) {
+        String title = bookDto.getTitle();
+        String author = bookDto.getAuthor();
 
-        String title = (String) params.get("title");
-        String author = (String) params.get("author");
-        Integer quantity = (Integer) params.get("quantity");
-
+        bookDto.setUsername(authHeader);
         Books book = bookService.changeBook(title, author);
-        if (book == null) {
-            return Result.error("书籍不存在");
-        }
+        bookDto.setQuantity(book.getQuantity());
 
-        boolean updated = bookService.updateBookQuantity(book, quantity);
-        if (updated) {
-            return Result.success();
+        if (bookDto.getChangeQuantity() < 0) {
+            // 负数代表出库（借书）
+            bookDto.setStatus(false);
+            bookDto.setChangeQuantity(Math.abs(bookDto.getChangeQuantity()));// 转为正数处理
         } else {
+            // 正数代表入库（还书/新增）
+            bookDto.setStatus(true);
+        }
+        boolean updated = bookService.updateBookQuantity(bookDto);
+        if (!updated) {
             return Result.error("更新失败,库存数量不足！");
         }
+
+        bookService.tosave(bookDto);
+        return Result.success();
     }
 }

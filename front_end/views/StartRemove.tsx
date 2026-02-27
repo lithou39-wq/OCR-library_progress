@@ -34,20 +34,22 @@ const StartRemove: React.FC = () => {
     const changeValue = type === 'out' ? -num : num;
 
     // 如果是调出，检查库存是否足够
-    if (type === 'out' && (book.quantity || 0) < num) {
+    if (type === 'out' && (book.quantity) < num) {
       alert("⚠️ 调用失败：库存不足以完成此次调出。");
       return;
     }
-
+  console.log(book);
+    book.changeQuantity = changeValue;
     setLoading(true);
-    const res = await RealData.updateStock(book.title, book.author, changeValue);
+    const res = await RealData.updateStock(book);
     setLoading(false);
+  
 
     if (res) {
       alert(`🎉 操作成功！已完成《${book.title}》的库位调度。`);
       navigate('/');
     } else {
-      alert("更新失败,库存数量不足！");
+      alert("更新失败,库存数量不足！aa");
     }
   };
 

@@ -1,29 +1,6 @@
-import axios from 'axios';
 import { AuthResponse, APIResponse } from "../types";
 
-// 统一使用这一个实例即可
-const api = axios.create({
-  baseURL: 'http://localhost:8080/user', // 对应后端 @RequestMapping("/user")
-  headers: { 'Content-Type': 'application/json' }
-});
-//请求拦截器
-api.interceptors.request.use(
-  (config) => {
-    // 1. 持久化本地存储token
-    const token = localStorage.getItem('lib_token');
-    
-    // 2. 如果 Token 存在，就自动塞进 Header
-    if (token) {
-      // 注意：加上 'Bearer ' 是行业标准规范
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
+import api from './request';
 
 export const authService = {
   /**
@@ -35,7 +12,7 @@ export const authService = {
     try {
       // 1. 发送请求到后端
       // 注意：这里的路径要和你 Spring Boot Controller 里的 @PostMapping 一致
-      const response = await api.post('/verify', { username, password });
+      const response = await api.post('/user/verify', { username, password });
       
       // 2. 提取后端返回的真实数据
       // 假设后端返回结构是：{ "token": "ey...", "message": "登录成功" }
@@ -74,7 +51,7 @@ export const authService = {
   // 注册逻辑：处理 ResponseMessage 对象
   async register(username: string, password: string): Promise<APIResponse<AuthResponse>> {
   try {
-    const response = await api.post('/add', { username, password });
+    const response = await api.post('/user/add', { username, password });
     
     // ✅ 直接返回后端给你的数据 (包含真实的 code: 400 和 message: "用户名已存在")
     return response.data; 
@@ -96,7 +73,7 @@ export const authService = {
    */
   async changePassword(username: string, oldPassword: string, newPassword: string): Promise<APIResponse<AuthResponse>> {
     try {
-      const response = await api.post('/update-password', { 
+      const response = await api.post('/user/update-password', { 
         username, 
         oldPassword, 
         newPassword 
@@ -114,7 +91,7 @@ export const authService = {
   try {
     // 注意：这里直接传字符串 sshKey，不要加花括号
     // 并且指定 Content-Type 为文本，防止 Axios 自动加引号
-    const response = await api.post('/checkKey', sshKey, {
+    const response = await api.post('/user/checkKey', sshKey, {
       headers: { 'Content-Type': 'text/plain' }
     });
     return response.data.success;
@@ -129,7 +106,7 @@ export const authService = {
    */
   async resetPassword(username: string, newPassword: string): Promise<boolean> {
     try{
-      const res = await api.post('/createpassword',{ username,newPassword });
+      const res = await api.post('/user/createpassword',{ username,newPassword });
       return res.data.success;
     }  catch(error){
       console.error("网络出错", error);

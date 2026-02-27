@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookInfo } from '../types';
@@ -14,7 +13,7 @@ const ManualAddition: React.FC = () => {
     title: '',
     author: '',
     publisher: '',
-    quantity: 1
+    changeQuantity: 1
   });
   const navigate = useNavigate();
 
@@ -22,7 +21,7 @@ const ManualAddition: React.FC = () => {
     const { name, value } = e.target;
     setBookData(prev => ({
       ...prev,
-      [name]: name === 'quantity' ? parseInt(value) || 0 : value
+      [name]: name === 'changeQuantity' ? parseInt(value) || 0 : value
     }));
   };
 
@@ -30,7 +29,7 @@ const ManualAddition: React.FC = () => {
     e.preventDefault();
     
     // 数量校验
-    if (!bookData.quantity || bookData.quantity < 1) {
+    if (!bookData.changeQuantity || bookData.changeQuantity < 1) {
       alert("⚠️ 录入失败：存入数量不能少于 1 本，请重新检查。");
       return;
     }
@@ -93,8 +92,8 @@ const ManualAddition: React.FC = () => {
           </label>
           <input 
             type="number"
-            name="quantity"
-            value={bookData.quantity}
+            name="changeQuantity"
+            value={bookData.changeQuantity}
             onChange={handleInputChange}
             min="1"
             className="w-full bg-emerald-50/50 border-2 border-emerald-100/50 p-5 rounded-2xl text-emerald-900 text-lg focus:border-emerald-600 focus:bg-white outline-none transition-all placeholder:text-emerald-900/20"

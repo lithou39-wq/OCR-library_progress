@@ -17,10 +17,10 @@ import RemoveBook from './views/RemoveBook';
 import StartRemove from './views/StartRemove';
 import Check from './views/check';
 import ChangeUserPassword from './views/changeuserpassword';
+import History from './views/history';
 
-// 路由卫士  作用：在进入某个页面之前，先检查你有没有“门票”（登录状态）
+// 路由卫士
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  //检查是否登录
   const { isLoggedIn } = useAuth();
   if (!isLoggedIn) return <Navigate to="/login" replace />;
   return <>{children}</>;
@@ -32,6 +32,7 @@ const AppContent: React.FC = () => {
 
   const getTitle = () => {
     switch (location.pathname) {
+      case '/history': return "历史记录";
       case '/profile': return "个人中心";
       case '/login': return "系统鉴权中心";
       case '/register': return "新用户注册";
@@ -47,17 +48,16 @@ const AppContent: React.FC = () => {
       default: return "智能图书管理系统";
     }
   };
-  // 判断哪些页面没有返回箭头。
+
   const showBack = !['/', '/login'].includes(location.pathname);
-  //标注返回箭头的作用（返回后出现上一个页面）
   const handleBack = () => navigate(-1);
 
   return (
     <Layout title={getTitle()} onBack={showBack ? handleBack : undefined}>
       <Routes>
-
         {/* 受保护路由 */}
         <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
         <Route path="/add-menu" element={<ProtectedRoute><AddMenu /></ProtectedRoute>} />
         <Route path="/photo-add" element={<ProtectedRoute><PhotoAdd /></ProtectedRoute>} />
         <Route path="/manual-add" element={<ProtectedRoute><ManualAddition /></ProtectedRoute>} />
@@ -65,7 +65,7 @@ const AppContent: React.FC = () => {
         <Route path="/remove-book" element={<ProtectedRoute><RemoveBook /></ProtectedRoute>} />
         <Route path="/start-remove" element={<ProtectedRoute><StartRemove /></ProtectedRoute>} />
 
-        {/* 公开路由 - 管理员侧 */}
+        {/* 公开路由 */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/change-password" element={<ChangePassword />} />

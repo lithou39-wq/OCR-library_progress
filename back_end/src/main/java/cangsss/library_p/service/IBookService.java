@@ -14,7 +14,9 @@ public interface IBookService {
 
     Books changeBook(String title, String author);
 
-
     //改变书籍数量
-    boolean updateBookQuantity(Books book, Integer quantity);
+    boolean updateBookQuantity(BookDto book);
+
+    //保存用户操作
+    boolean tosave(BookDto recordDto);
 }

@@ -7,12 +7,25 @@ export interface User {
   bio?: string;
 }
 
+export interface HistoryRecord {
+  id: number;           // 确认后端是否返回了 id，如果没返回，record.id 会导致 key 报错
+  createTime: string;   // 必须和 JSON 中的 "createTime" 一致
+  username: string;
+  title: string;
+  status: boolean;
+  changeQuantity: number; // 检查这里！
+  alterval: number;
+}
+
 export interface BookInfo {
   title: string;
   author: string;
   publisher: string;
   price?: number;
   quantity?: number;
+  username?: string;
+  status?: boolean;
+  changeQuantity?: number;
 }
 
 export interface APIResponse<T> {
