@@ -61,6 +61,7 @@ export const RealData = {
       return response.data.success;
     } catch (error) {
       console.error("Update Stock Error:", error);
+      return false;
     }
   }
 

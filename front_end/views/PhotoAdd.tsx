@@ -54,11 +54,11 @@ const PhotoAdd: React.FC = () => {
 
       const data = await bookService.recognize(base64Array);
       
-      // 使用 prev.changeQuantity 确保 AI 识别覆盖文字信息时，不会重置用户已经点选好的数量
+      const { quantity, ...restData } = data;
       setBookData(prev => ({
         ...prev,
-        ...data,
-        changeQuantity: prev.changeQuantity // 明确显式保留当前用户设置的数量
+        ...restData,
+        changeQuantity: prev.changeQuantity
       }));
     } catch (err: any) {
       alert(err.message || "识别失败");
@@ -195,7 +195,7 @@ const PhotoAdd: React.FC = () => {
                   <button 
                     type="button"
                     onClick={() => adjustQuantity(-1)}
-                    disabled={bookData.changeQuantity <= 1}
+                    disabled={(bookData.changeQuantity ?? 0) <= 1}
                     className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-800 flex items-center justify-center hover:bg-emerald-100 disabled:opacity-20 disabled:cursor-not-allowed transition-colors border border-emerald-100"
                   >
                     <i className="fas fa-minus text-[8px]"></i>

@@ -32,7 +32,7 @@ export const recognizeBookInfo = async (base64Images: string[]): Promise<BookInf
     });
 
     const response = await client.chat.completions.create({
-      model: "Pro/Qwen/Qwen2.5-VL-7B-Instruct", 
+      model: "zai-org/GLM-4.5V", 
       messages: [{ role: "user", content: messageContent }],
       temperature: 0.1,
     });
